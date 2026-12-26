@@ -46,6 +46,9 @@ BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/p
 BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/prebuilt/modules/modules.load.recovery))
 BOARD_DO_NOT_STRIP_VENDOR_RAMDISK_MODULES := true
 BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
+# AOSP also defines some first-stage files (e2fsck, linker64...). The later rule wins, which is our
+# stock copy; tools/check-image.py verifies that.
+BUILD_BROKEN_DUP_RULES := true
 TARGET_FS_CONFIG_GEN := $(DEVICE_PATH)/config.fs
 
 # Partition sizes in bytes
