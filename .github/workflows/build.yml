@@ -36,13 +36,32 @@ jobs:
         with:
           path: tree
 
+      - name: Restore stock files
+        id: stock
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            stock/vendor_boot.img
+            tree/prebuilt
+          key: stock-${{ env.VENDOR_BOOT_SHA256 }}-${{ hashFiles('tree/tools/extract-files.py', 'tree/tools/vendor_boot.py') }}
+
       - name: Get stock files
+        if: steps.stock.outputs.cache-hit != 'true'
         run: |
-          mkdir stock
+          mkdir -p stock
           python3 tree/tools/remote_zip.py "$FIRMWARE_URL" stock vendor_boot.img vendor.img
           echo "$VENDOR_BOOT_SHA256  stock/vendor_boot.img" | sha256sum -c
           python3 tree/tools/extract-files.py stock/vendor_boot.img stock/vendor.img
           rm stock/vendor.img
+
+      - name: Save stock files
+        if: steps.stock.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            stock/vendor_boot.img
+            tree/prebuilt
+          key: ${{ steps.stock.outputs.cache-primary-key }}
 
       - name: Download TWRP source
         run: |
