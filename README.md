@@ -17,7 +17,7 @@ unlocked and you can restore stock firmware.
 - Do not flash while a system update is waiting to finish.
 
 ## Build
-Motorola's files are not included. Get them from official firmware for your build, then with `lz4` and `erofs-utils` installed:
+Motorola's files are not included. Get them from official firmware for your build, then with `lz4` and `erofs-utils` 1.5 or newer installed:
 
     tools/extract-files.py vendor_boot.img vendor.img
 

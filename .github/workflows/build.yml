@@ -15,7 +15,7 @@ env:
 
 jobs:
   build:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 240
     steps:
       - name: Free disk space
@@ -24,9 +24,12 @@ jobs:
       - name: Install build tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y bc bison build-essential curl erofs-utils flex g++-multilib gcc-multilib \
-            git gnupg gperf imagemagick lib32ncurses-dev lib32readline-dev lib32z1-dev libelf-dev \
-            libncurses5 libssl-dev libxml2-utils lz4 lzop python3 python-is-python3 rsync xsltproc zip zlib1g-dev
+          sudo apt-get install -y \
+            bc bison build-essential ccache curl erofs-utils flex g++-multilib gcc-multilib git gnupg gperf \
+            imagemagick lib32ncurses-dev lib32readline-dev lib32z1-dev libelf-dev libncurses-dev libsdl1.2-dev \
+            libssl-dev libxml2-dev libxml2-utils lz4 lzop pngcrush python-is-python3 python3 rsync schedtool \
+            squashfs-tools xsltproc zip zlib1g-dev
+          fsck.erofs --help 2>&1 | grep -q -- '--extract\[*=' || { echo "erofs-utils is too old"; exit 1; }
           mkdir -p ~/.bin
           curl -fsSL https://storage.googleapis.com/git-repo-downloads/repo -o ~/.bin/repo
           chmod +x ~/.bin/repo
