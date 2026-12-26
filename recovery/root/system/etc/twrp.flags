@@ -1,0 +1,13 @@
+# Unique calibration and identity data: back it up, never flash another phone's copy.
+/persist        emmc  /dev/block/by-name/persist      flags=display="Persist";backup=1
+/fixnv1         emmc  /dev/block/by-name/l_fixnv1     flags=slotselect;display="Modem NV 1";backup=1
+/fixnv2         emmc  /dev/block/by-name/l_fixnv2     flags=slotselect;display="Modem NV 2";backup=1
+/prodnv         emmc  /dev/block/by-name/prodnv       flags=display="Product NV";backup=1
+
+/boot           emmc  /dev/block/by-name/boot         flags=slotselect;display="Boot";backup=1;flashimg=1
+/vendor_boot    emmc  /dev/block/by-name/vendor_boot  flags=slotselect;display="Vendor Boot";backup=1;flashimg=1
+/dtbo           emmc  /dev/block/by-name/dtbo         flags=slotselect;display="DTBO";backup=1;flashimg=1
+/vbmeta         emmc  /dev/block/by-name/vbmeta       flags=slotselect;display="VBMeta";backup=1;flashimg=1
+/super          emmc  /dev/block/by-name/super        flags=display="Super";backup=1;flashimg=1
+
+/external_sd    auto  /dev/block/mmcblk1p1  /dev/block/mmcblk1  flags=display="MicroSD";storage;wipeingui;removable

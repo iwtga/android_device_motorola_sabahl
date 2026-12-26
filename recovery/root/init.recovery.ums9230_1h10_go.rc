@@ -1,0 +1,10 @@
+#
+# Copyright (C) 2026 iwtga
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# Runs after TWRP's own "on init", which turns configfs off.
+on init
+    setprop sys.usb.configfs 1
+    setprop sys.usb.controller musb-hdrc.1.auto
